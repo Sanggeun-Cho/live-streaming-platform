@@ -6,7 +6,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: true,
     // 여러 작업 트리를 동시에 띄울 때 api 포트를 바꿀 수 있게 한다 (기본 3000)
     proxy: {
       '/api': { target: process.env.API_PROXY_TARGET ?? 'http://localhost:3000', secure: false, changeOrigin: true },
